@@ -1,0 +1,16 @@
+.gradle/
+build/
+out/
+*.iml
+.idea/
+.env
+master.key
+discord-token.txt
+registos.log
+eventos-lider.txt
+eventos-*.txt
+catalogo.txt
+replicas.txt
+selados/
+dados-*/
+*.tmp
