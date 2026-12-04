@@ -1,0 +1,42 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testImplementation 'org.java-websocket:Java-WebSocket:1.5.7'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'tpf.ReplicaService'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    // Tempos reduzidos para a simulação em memória (SimulacaoE204Test).
+    systemProperty 'tpf.periodoHbMs', '100'
+    systemProperty 'tpf.suspeitaMs', '300'
+    systemProperty 'tpf.mortaMs', '2000'
+    systemProperty 'tpf.ackTimeoutMs', '500'
+    systemProperty 'tpf.reconciliacao', '200'
+    systemProperty 'tpf.selagemMs', '300'
+    systemProperty 'tpf.esperaManifesto', '1000'
+    systemProperty 'tpf.manifesto', '3000'
+    systemProperty 'tpf.margemBytes', '4096'
+}

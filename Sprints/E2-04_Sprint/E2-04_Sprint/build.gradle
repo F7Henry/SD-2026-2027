@@ -1,0 +1,49 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'net.dv8tion:JDA:5.2.2'
+    implementation 'org.java-websocket:Java-WebSocket:1.5.7'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    dependsOn ':tpf-replica:test'
+}
+
+application {
+    mainClass = 'tpf.LeaderBot'
+}
+
+tasks.register('runReplica', JavaExec) {
+    classpath = project(':tpf-replica').sourceSets.main.runtimeClasspath
+    mainClass = 'tpf.ReplicaService'
+}
+
+// Passa as propriedades -Dtpf.* da linha de comando do Gradle para o processo
+// (ex.: ./gradlew run -Dtpf.falha=4). Também funciona com JAVA_TOOL_OPTIONS.
+tasks.withType(JavaExec).configureEach {
+    systemProperties System.properties.findAll { it.key.toString().startsWith('tpf.') }
+}
+
+tasks.register('arquivoCheck', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tpf.ArquivoCheck'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
