@@ -1,0 +1,2 @@
+rootProject.name = 'e2-03-sprint'
+include 'tpf-replica'
